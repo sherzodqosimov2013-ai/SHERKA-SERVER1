@@ -2,11 +2,18 @@
 
 ## Current target
 
-- Regular Minecraft Bedrock Android client: **1.21.132.1**.
+- Regular Minecraft Bedrock Android client: **1.21.132.1** (release family 1.21.132).
 - Do not use Minecraft Education Dedicated Server.
 - Do not substitute Java + Geyser for native Bedrock Dedicated Server without a separate, successful compatibility test.
 
-## Candidate: Severoo
+## Candidate native BDS package
+
+- Server build: **1.21.132.3** for the regular Bedrock 1.21.132 client family.
+- Official Mojang Linux package: https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.21.132.3.zip
+- SHA-256 recorded by EndstoneMC metadata: `07ca4ccf404dfdda02870d47b4a60301a298298018a031989a8c7ef8482d958d`
+- See [SERVER_VERSION.md](SERVER_VERSION.md) for provenance and the required compatibility test.
+
+## Candidate host: Severoo
 
 Public listing: https://severoo.com/free-minecraft-bedrock-server-hosting/
 
@@ -18,9 +25,9 @@ The listing advertises:
 - Claimed 24/7 availability while renewed using free credits; renewal is needed every few hours depending on the plan.
 
 Not yet verified:
-- Whether the panel exposes the exact regular BDS 1.21.132.1 build.
-- Whether the assigned port supports the current BDS TCP and UDP requirements.
-- Whether this old client can connect successfully after Microsoft's 2026 networking migration.
+- Whether the panel permits the exact regular BDS 1.21.132.3 package or custom server files.
+- Whether the assigned port supports the required TCP and UDP networking.
+- Whether the old 1.21.132.1 client can connect successfully after Microsoft's 2026 networking migration.
 - Whether free-credit renewal is practical and available to this account/region.
 
 ## Microsoft server requirements and networking
@@ -34,18 +41,14 @@ The guide says:
 - The guide specifies TCP and UDP port 19132 and `transport=nethernet` for the migrated transport.
 - Client/server versions must be compatible.
 
+This creates an unresolved compatibility question for the older 1.21.132 family. Do not claim the target works until a real connection test succeeds.
+
 Official download and system requirements: https://www.minecraft.net/en-us/download/server/bedrock
 
 The official download page lists Ubuntu 22.04 LTS or later for Linux and a 4 GB RAM minimum. Official server builds are not provided for ARM phones.
 
-## Version history reference
-
-Public version history: https://minecraft.wiki/w/Bedrock_Dedicated_Server_version_history
-
-It lists regular Bedrock BDS 1.21.132.1 and 1.21.132.3 in the 1.21.132 client family, while Education server 1.21.133.2 is listed separately. This is a community-maintained reference; use it to locate candidate builds, not as proof of successful handshake.
-
 ## Deployment decision
 
-**Do not deploy yet.** First obtain a verifiable matching regular BDS package and perform a real join test with client 1.21.132.1, especially because of the 2026 transport migration. Then verify Severoo's actual software picker, port protocol support, renewal cadence, and account availability.
+**Do not deploy yet.** First verify Severoo's software picker/custom-file support, port protocol support, renewal cadence, and account availability. Then test a real join from Bedrock 1.21.132.1 to BDS 1.21.132.3, especially because of the 2026 transport migration.
 
 No credentials, account tokens, or private keys belong in this repository.
