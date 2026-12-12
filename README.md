@@ -2,29 +2,30 @@
 
 A free-cloud Minecraft server project.
 
-## Non-negotiable client target
+## Confirmed client edition
 
-The requested client version is **Minecraft Bedrock 1.21.133**. Do not deploy a Java server + Geyser as a substitute unless compatibility with that exact client version is independently verified.
+The player uses the **regular Minecraft Bedrock app**, not Minecraft Education.
 
-## Compatibility gate (2026-12-12)
+## Requested version and compatibility gate (2026-12-12)
 
-- The public Bedrock Dedicated Server version-history source lists retail Bedrock BDS releases through **1.21.132.3**.
-- It separately lists **Minecraft Education Dedicated Server 1.21.133.2**, whose client version is **1.21.133**.
-- These are different products. An Education server build must not be assumed compatible with the regular Minecraft Bedrock app.
-- Official BDS requirements currently state Ubuntu 22.04 LTS or later, x86-64-class host requirements, and 4 GB RAM. The official server is not published for ARM devices.
-- No server binary or hosting target will be selected until the exact client app/edition and server handshake compatibility are confirmed.
+- The requested version was **1.21.133**.
+- The public Bedrock Dedicated Server version history lists retail Bedrock BDS releases through **1.21.132.3** and lists **1.21.133.2** separately as a Minecraft Education Dedicated Server build.
+- Therefore, do not use the Education server build for the regular Bedrock app.
+- The regular Bedrock release timeline has moved to the **26.x** version series; the latest release shown on the date above is **26.70**.
+- Before selecting a server binary, confirm the exact version displayed by the user's regular Bedrock app. Do not promise that an older server will accept a newer client.
+- Official BDS requirements state Ubuntu 22.04 LTS or later, x86-64-class host requirements, and 4 GB RAM. Official BDS builds are not published for ARM devices.
 
 ## Project constraints
 
 - Prefer free hosting with no payment card.
-- Prefer server hosted in the cloud, not on the user's phone.
-- Phone may be offline; the server should remain available if the host supports it.
-- Bedrock clients require reachable UDP networking (normally port 19132).
+- Host in the cloud, not on the user's phone.
+- The server should remain online while the phone is offline, if the host supports persistent hosting.
+- Bedrock networking requires reachable server ports; verify current transport and port requirements for the selected server version.
 - Never commit account tokens, passwords, or private keys.
 
 ## Next checks
 
-1. Confirm whether the player's app is regular Minecraft Bedrock or Minecraft Education.
-2. Verify an exact matching server binary and test protocol compatibility.
-3. Verify a host that permits persistent processes and inbound UDP.
+1. Read the exact version shown in the regular Bedrock app.
+2. Verify a matching server binary and protocol compatibility.
+3. Verify a host that permits persistent processes and required inbound networking.
 4. Only then add deployment configuration and server files.
