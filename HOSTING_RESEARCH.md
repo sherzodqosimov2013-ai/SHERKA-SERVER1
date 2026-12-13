@@ -1,54 +1,58 @@
 # Hosting research — 2026-12-13
 
-## Current target
-
+## Confirmed target
 - Regular Minecraft Bedrock Android client: **1.21.132.1** (release family 1.21.132).
 - Do not use Minecraft Education Dedicated Server.
-- Do not substitute Java + Geyser for native Bedrock Dedicated Server without a separate, successful compatibility test.
+- Do not substitute Java + Geyser for native Bedrock Dedicated Server.
 
 ## Candidate native BDS package
-
 - Server build: **1.21.132.3** for the regular Bedrock 1.21.132 client family.
 - Official Mojang Linux package: https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.21.132.3.zip
 - SHA-256 recorded by EndstoneMC metadata: `07ca4ccf404dfdda02870d47b4a60301a298298018a031989a8c7ef8482d958d`
-- See [SERVER_VERSION.md](SERVER_VERSION.md) for provenance and the required compatibility test.
+- Details: [SERVER_VERSION.md](SERVER_VERSION.md).
+- This is a version-family candidate, not a tested handshake.
 
-## Candidate host: Severoo
+## Hosting candidate: Severoo
+Public page: https://severoo.com/free-minecraft-bedrock-server-hosting/
 
-Public listing: https://severoo.com/free-minecraft-bedrock-server-hosting/
-
-The listing advertises:
-- Native Bedrock Dedicated Server as an option (separate from Java + Geyser).
+The current public page advertises:
+- Native Bedrock Dedicated Server as a distinct option from Java + Geyser.
 - Free plan with no payment card.
 - Up to 6 GB RAM and 15 GB NVMe.
 - No queue to start.
-- Claimed 24/7 availability while renewed using free credits; renewal is needed every few hours depending on the plan.
+- Server remains online while renewed using free account credits; some plans require renewal every few hours.
+- Missed renewals suspend the server; if not re-enabled within 7 days, it is removed permanently.
 
-Not yet verified:
-- Whether the panel permits the exact regular BDS 1.21.132.3 package or custom server files.
-- Whether the assigned port supports the required TCP and UDP networking.
-- Whether the old 1.21.132.1 client can connect successfully after Microsoft's 2026 networking migration.
-- Whether free-credit renewal is practical and available to this account/region.
+Not verified because no hosting account/panel has been accessed:
+- Whether BDS **1.21.132.3** is available in the version picker.
+- Whether custom server package upload is permitted.
+- Whether the assigned network ports support the legacy 1.21.132 transport.
+- Exact renewal interval and credit requirement for the plan offered to this account.
+- Whether account eligibility/age and regional availability allow signup.
 
-## Microsoft server requirements and networking
+## Critical current networking issue
+Microsoft's current setup guide:
+https://help.minecraft.net/hc/en-us/articles/49914677714957
 
-Official setup guide: https://help.minecraft.net/hc/en-us/articles/49914677714957
+It says the networking migration from RakNet to NetherNet began on **October 29, 2026**. For affected online self-hosted servers, Microsoft recommends:
+- BDS **26.60 or newer**;
+- TCP and UDP port **19132** open;
+- `transport=nethernet` in `server.properties`.
 
-The guide says:
-- Official BDS is for regular Bedrock clients, not Java.
-- Current networking migration began October 29, 2026.
-- Affected current BDS versions should be updated to 26.60 or newer.
-- The guide specifies TCP and UDP port 19132 and `transport=nethernet` for the migrated transport.
-- Client/server versions must be compatible.
+The target BDS 1.21.132.3 predates 26.60. Do not add the new transport setting to the old server unless that exact build supports it. The older client/server pair may fail with Unsupported Transport or an outdated-version error in the current environment. This is a hard deployment gate.
 
-This creates an unresolved compatibility question for the older 1.21.132 family. Do not claim the target works until a real connection test succeeds.
+Microsoft also documents:
+- `online-mode=true` should remain enabled for internet-accessible servers.
+- `allow-list=true` restricts access to approved Xbox Gamertags in `allowlist.json`.
+- Bedrock settings such as `view-distance` and `tick-distance` control server load.
+See https://learn.microsoft.com/en-us/minecraft/creator/documents/bedrockserver/server-properties?view=minecraft-bedrock-stable
 
-Official download and system requirements: https://www.minecraft.net/en-us/download/server/bedrock
-
-The official download page lists Ubuntu 22.04 LTS or later for Linux and a 4 GB RAM minimum. Official server builds are not provided for ARM phones.
+## Prepared configuration
+- [server.properties.example](server.properties.example): private survival defaults, view distance 8, tick distance 4, allowlist on.
+- [allowlist.example.json](allowlist.example.json): empty list. The owner's exact Gamertag must be added before joining.
+- [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md): panel and compatibility gates.
 
 ## Deployment decision
+**Not deployed.** The candidate host looks promising, but exact old-version availability, transport compatibility, panel port support, renewal cadence, and account eligibility remain unverified. Do not claim 24/7 uptime without the renewal condition.
 
-**Do not deploy yet.** First verify Severoo's software picker/custom-file support, port protocol support, renewal cadence, and account availability. Then test a real join from Bedrock 1.21.132.1 to BDS 1.21.132.3, especially because of the 2026 transport migration.
-
-No credentials, account tokens, or private keys belong in this repository.
+No account has been created, no credentials have been collected, and no server binary has been run. Never commit passwords, tokens, XUIDs, or private account data.
